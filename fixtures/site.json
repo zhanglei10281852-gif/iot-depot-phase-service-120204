@@ -1,0 +1,69 @@
+{
+  "slotSeconds": 60,
+  "phases": [
+    "A",
+    "B",
+    "C"
+  ],
+  "feeder": [
+    {
+      "id": "service",
+      "phaseCapA": [
+        32,
+        32,
+        32
+      ]
+    },
+    {
+      "id": "barn",
+      "parent": "service",
+      "phaseCapA": [
+        20,
+        20,
+        20
+      ]
+    }
+  ],
+  "chargers": [
+    {
+      "id": "c1",
+      "feeder": "barn",
+      "phases": [
+        "A"
+      ],
+      "minA": 6,
+      "maxA": 16,
+      "stepA": 1,
+      "ack": "version",
+      "offlineHoldSeconds": 180
+    },
+    {
+      "id": "c2",
+      "feeder": "barn",
+      "phases": [
+        "A",
+        "B",
+        "C"
+      ],
+      "minA": 6,
+      "maxA": 16,
+      "stepA": 2,
+      "ack": "sample-only",
+      "offlineHoldSeconds": 120
+    },
+    {
+      "id": "c3",
+      "feeder": "service",
+      "phases": [
+        "B"
+      ],
+      "minA": 6,
+      "maxA": 16,
+      "stepA": 1,
+      "ack": "version",
+      "offlineHoldSeconds": 90
+    }
+  ],
+  "acVolts": 230,
+  "meterModulusWh": 100000
+}

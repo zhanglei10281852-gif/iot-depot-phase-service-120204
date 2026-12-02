@@ -1,0 +1,12 @@
+{
+  "name": "depot-phase-service",
+  "version": "0.1.0",
+  "private": true,
+  "type": "module",
+  "engines": {
+    "node": ">=22.23.4 <25"
+  },
+  "scripts": {
+    "test": "node --test --test-timeout=5000"
+  }
+}

@@ -1,0 +1,165 @@
+{
+  "start": "2026-12-01T21:00:00+08:00",
+  "existing": [
+    {
+      "vehicle": "bus-17",
+      "allowed": [
+        "c1",
+        "c3"
+      ],
+      "plug": "c1",
+      "kind": "firm",
+      "departureSlot": 7,
+      "remainingWh": 310
+    },
+    {
+      "vehicle": "bus-24",
+      "allowed": [
+        "c2"
+      ],
+      "plug": "c2",
+      "kind": "firm",
+      "departureSlot": 10,
+      "remainingWh": 570
+    }
+  ],
+  "boardRequest": {
+    "vehicle": "bus-33",
+    "allowed": [
+      "c1",
+      "c3"
+    ],
+    "kind": "firm",
+    "departureSlot": 9,
+    "remainingWh": 250
+  },
+  "loads": [
+    {
+      "slot": 0,
+      "feeder": "service",
+      "baseA": [
+        5,
+        4,
+        3
+      ],
+      "possibleA": [
+        8,
+        7,
+        5
+      ]
+    },
+    {
+      "slot": 2,
+      "feeder": "barn",
+      "capA": [
+        14,
+        20,
+        20
+      ],
+      "durationSlots": 4
+    }
+  ],
+  "wire": [
+    {
+      "t": 60,
+      "from": "c1",
+      "boot": "h1",
+      "seq": 10,
+      "kind": "as-applied",
+      "version": "p10",
+      "expires": 240,
+      "phaseA": [
+        12,
+        0,
+        0
+      ]
+    },
+    {
+      "t": 65,
+      "from": "c2",
+      "boot": "h5",
+      "seq": 16,
+      "kind": "meter",
+      "counterWh": 99967,
+      "instantA": [
+        8,
+        8,
+        8
+      ]
+    },
+    {
+      "t": 130,
+      "from": "c2",
+      "boot": "h5",
+      "seq": 18,
+      "kind": "meter",
+      "counterWh": 49,
+      "instantA": [
+        6,
+        6,
+        6
+      ]
+    },
+    {
+      "t": 165,
+      "from": "c2",
+      "boot": "h5",
+      "seq": 17,
+      "kind": "meter",
+      "counterWh": 12,
+      "instantA": [
+        8,
+        8,
+        8
+      ]
+    },
+    {
+      "t": 209,
+      "from": "c1",
+      "boot": "h1",
+      "seq": 9,
+      "kind": "as-applied",
+      "version": "p09",
+      "expires": 280,
+      "phaseA": [
+        12,
+        0,
+        0
+      ]
+    }
+  ],
+  "events": [
+    {
+      "t": 115,
+      "kind": "uplink-down",
+      "from": "c1"
+    },
+    {
+      "t": 124,
+      "kind": "vehicle-returned-early",
+      "vehicle": "bus-17",
+      "departureSlot": 5
+    },
+    {
+      "t": 143,
+      "kind": "change-plug",
+      "vehicle": "bus-17",
+      "from": "c1",
+      "to": "c3",
+      "holdOldUntil": 210
+    },
+    {
+      "t": 191,
+      "kind": "plug-observed",
+      "device": "c3",
+      "vehicle": "bus-17",
+      "boot": "h7",
+      "seq": 1
+    },
+    {
+      "t": 231,
+      "kind": "uplink-up",
+      "from": "c1"
+    }
+  ]
+}
