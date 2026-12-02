@@ -136,7 +136,7 @@
     },
     {
       "t": 124,
-      "kind": "vehicle-returned-early",
+      "kind": "early-departure-request",
       "vehicle": "bus-17",
       "departureSlot": 5
     },
@@ -160,6 +160,13 @@
       "t": 231,
       "kind": "uplink-up",
       "from": "c1"
+    },
+    {
+      "t": 213,
+      "kind": "bay-observed",
+      "from": "c1",
+      "contact": "empty",
+      "source": "bay-switch"
     }
   ]
 }

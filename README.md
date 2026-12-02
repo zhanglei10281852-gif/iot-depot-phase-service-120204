@@ -12,4 +12,4 @@
 
 `fixtures/site.json`、`fixtures/shift.json`。
 
-数据里的时间槽以交班时刻为原点，设备帧的 t 是观测相对秒。各支路限额是每相安培，包括下挂回路；电表按整瓦时循环累计，设备重启以 boot 区分，不能把重启当回绕。loads 中 baseA、possibleA 是背景用电的当时值及可用区间上界，capA 是临时支路合同。as-applied 是设备发出的回执记录，expires 来自设备许可。shift.json 独立记录到站业务和观测帧，数组顺序是中心收到的次序。
+数据里的时间槽以交班时刻为原点，设备帧的 t 是观测相对秒。各支路限额是每相安培，包括下挂回路；电表按整瓦时循环累计，设备重启以 boot 区分，不能把重启当回绕。loads 中 baseA、possibleA 是背景用电的当时值及可用区间上界，capA 是临时支路合同。as-applied 是设备发出的回执记录，expires 来自设备许可。shift.json 独立记录到站业务和观测帧，数组顺序是中心收到的次序。 bay-observed 是独立车位开关的接入观测，不能证明枪端已经替换指令。

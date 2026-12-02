@@ -58,7 +58,7 @@
         "B"
       ],
       "minA": 6,
-      "maxA": 16,
+      "maxA": 20,
       "stepA": 1,
       "ack": "version",
       "offlineHoldSeconds": 90
