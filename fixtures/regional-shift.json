@@ -1,0 +1,156 @@
+{
+  "sites": [
+    {
+      "id": "north",
+      "ref": "site.json"
+    },
+    {
+      "id": "south",
+      "capsA": [
+        25,
+        25,
+        26
+      ],
+      "plugs": [
+        {
+          "id": "s-A",
+          "phases": [
+            "A"
+          ],
+          "minA": 6,
+          "maxA": 16
+        },
+        {
+          "id": "s-3",
+          "phases": [
+            "A",
+            "B",
+            "C"
+          ],
+          "minA": 6,
+          "maxA": 10
+        }
+      ],
+      "battery": {
+        "id": "S-B19",
+        "phaseA": [
+          12,
+          8,
+          8
+        ],
+        "floorWh": 860
+      }
+    }
+  ],
+  "routes": [
+    {
+      "id": "loop-6",
+      "a": "north",
+      "b": "south",
+      "seconds": [
+        100,
+        160
+      ],
+      "normalWh": [
+        90,
+        120
+      ],
+      "coldWh": [
+        140,
+        230
+      ]
+    },
+    {
+      "id": "meter-road",
+      "a": "north",
+      "b": "south",
+      "seconds": [
+        140,
+        240
+      ],
+      "normalWh": [
+        110,
+        130
+      ],
+      "coldWh": [
+        160,
+        290
+      ]
+    }
+  ],
+  "request": {
+    "id": "m17",
+    "vehicle": "bus-17",
+    "source": "north",
+    "target": "south",
+    "requestedWh": 340,
+    "arrivalDeadline": 410
+  },
+  "events": [
+    {
+      "t": 245,
+      "site": "south",
+      "localSeq": 51,
+      "kind": "hold",
+      "request": "m17",
+      "until": 440
+    },
+    {
+      "t": 251,
+      "site": "south",
+      "localSeq": 52,
+      "kind": "grid-mode",
+      "mode": "awaiting-transfer"
+    },
+    {
+      "t": 257,
+      "site": "south",
+      "localSeq": 53,
+      "kind": "storage",
+      "device": "S-B19",
+      "availableWh": [
+        900,
+        1250
+      ],
+      "phaseA": [
+        8,
+        4,
+        6
+      ]
+    },
+    {
+      "t": 258,
+      "site": "north",
+      "localSeq": 29,
+      "kind": "link-down"
+    },
+    {
+      "t": 265,
+      "kind": "road-closed",
+      "route": "loop-6"
+    },
+    {
+      "t": 368,
+      "site": "north",
+      "localSeq": 30,
+      "kind": "departure",
+      "vehicle": "bus-17"
+    },
+    {
+      "t": 411,
+      "site": "south",
+      "localSeq": 54,
+      "kind": "arrival",
+      "vehicle": "bus-17",
+      "plug": "s-A",
+      "request": "m17"
+    },
+    {
+      "t": 421,
+      "site": "south",
+      "localSeq": 55,
+      "kind": "grid-mode",
+      "mode": "parallel"
+    }
+  ]
+}

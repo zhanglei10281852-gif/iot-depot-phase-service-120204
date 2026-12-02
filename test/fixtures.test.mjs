@@ -29,3 +29,12 @@ test('资料保留未确认区间以及同次启动内的表计绕回', () => {
   assert(meter[0].counterWh > meter[1].counterWh);
   assert(meter[1].seq > meter[2].seq);
 });
+const extra = await read('regional-shift.json');
+test('附加运行资料中的设备和时间可相互核对', () => {
+  assert.equal(extra.sites.length, 2);
+  const hold = extra.events.find(event => event.kind === 'hold');
+  const arrive = extra.events.find(event => event.kind === 'arrival');
+  assert.equal(hold.request, arrive.request);
+  assert(extra.request.arrivalDeadline < arrive.t && arrive.t < hold.until);
+  assert(extra.routes.every(route => route.coldWh[1] >= route.normalWh[1]));
+});
